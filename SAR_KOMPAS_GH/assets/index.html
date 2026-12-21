@@ -1,0 +1,21 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alltagsbegleitung</title><link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/voice.js"></script><script defer src="/assets/app.js"></script></head><body>
+<header><div class="top"><strong>Alltagsbegleitung</strong><nav aria-label="Ansicht"><button id="homeTab" aria-pressed="true">Gespräch</button><button id="adminTab" aria-pressed="false">Verwaltung</button></nav></div></header>
+<main><div class="statebar"><strong id="active" hidden></strong><span id="status" role="status">Website wird geöffnet …</span><button id="stop" hidden>Gespräch beenden</button></div>
+<div id="homeView"><h1>Gespräch</h1>
+<div class="companion"><div class="robot" aria-hidden="true"><div class="face"><i></i><i></i></div></div>
+<div class="bubble" aria-live="polite"><div id="answer">Hallo! Für ein Gespräch bitte <strong>Sprachchat starten</strong> wählen.</div></div></div>
+<section id="reading" hidden><img id="readingCover" alt="" hidden><h2 id="readingTitle">Buch auswählen</h2><strong id="bookChoices"></strong><div id="readingPage" hidden><p id="readingProgress"></p><p><strong>Weiter, Wiederholen oder Vorlesen beenden</strong> sagen. Mit <strong>Zurück zur Auswahl</strong> wechseln Sie die Aktivität.</p></div></section>
+<article id="activity" hidden><img id="picture" alt=""><h3 id="title"></h3><strong id="progress"></strong><p><strong>Weiter, Zurück, Wiederholen oder Basteln beenden</strong> sagen. Mit <strong>Zurück zur Auswahl</strong> wechseln Sie die Aktivität.</p></article>
+<button id="assistantStart">Sprachchat starten</button><span id="voiceState" role="status"></span>
+<div id="dialog"><div id="textChat"><label for="draft">Ihre Nachricht</label><textarea id="draft" rows="2" placeholder="Nachricht schreiben …"></textarea><button id="send">Senden</button></div>
+<div id="offer" hidden><button id="yesReminder">Ja, bitte</button><button id="noReminder">Nein, danke</button></div></div>
+<strong id="activeMode"></strong>
+</div>
+<div id="adminView" hidden><h1>Verwaltung</h1><section><h2>Person auswählen</h2><label>Profil <select id="people"></select></label><button id="connect">Profil verbinden</button><button id="disconnect">Profil trennen</button></section>
+<details id="admin"><summary>Profile verwalten</summary><form id="profileform"><label>Profil bearbeiten <select id="edit"></select></label><label>Anzeigename <input id="name" required></label><label>Anrede <select id="address"><option>Sie</option><option>Du</option></select></label><label>Interessen und Hobbys (ein Eintrag je Zeile)<textarea id="interests"></textarea></label><label>Sprechtempo <select id="editRate"><option value="0.75">Langsam</option><option selected value="1">Normal</option><option value="1.25">Schneller</option><option value="1.5">Schnell</option></select></label><button>Profil speichern</button><button type="button" id="deleteProfile">Profil löschen</button></form></details>
+<details><summary>Sprache einstellen</summary><label>Pause bis zum Ende eines Sprachbeitrags <select id="voicePause"><option value="1200">Kurz (1,2 Sekunden)</option><option selected value="2000">Normal (2 Sekunden)</option><option value="3200">Lang (3,2 Sekunden)</option></select></label></details>
+
+<details><summary>Erinnerungen verwalten</summary><p id="reminderHint">Bitte zuerst ein Profil verbinden.</p><div id="connected" hidden><button id="list">Erinnerungen anzeigen</button><div id="reminders"></div>
+<form id="remform"><label>Erinnerung <input id="body" required maxlength="1000"></label><button>Erinnerung speichern</button><button type="button" id="newReminder">Eingabe leeren</button></form></div></details>
+<details id="modelHistory"><summary>Gemeldete Textmodelle</summary><ul id="modelList"></ul></details>
+</div></main></body></html>

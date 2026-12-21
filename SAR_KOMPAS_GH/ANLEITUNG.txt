@@ -1,0 +1,270 @@
+﻿KOMPAS - Einrichtung und Bedienung
+=================================
+
+1. Voraussetzungen
+-------------------
+Dokumentierte Entwicklungsumgebung:
+- CPython 3.10.0, 64 Bit (AMD64).
+- Windows x64, Build 26300.10248 (DisplayVersion 26H2 laut Systemregistrierung).
+- SQLite 3.35.5, eingebunden über das Python-Standardmodul sqlite3.
+- Entwicklungsumgebung: PyCharm; der Interpreter wurde über die
+  Projektkonfiguration des Entwicklungsprojekts sar_textchat_web zugeordnet.
+- Direkte Python-Abhängigkeiten:
+  openai 2.54.0; python-dotenv 1.2.4; numpy 2.2.6; soundfile 0.14.0.
+
+requirements.txt hält die aus dieser virtuellen Umgebung ausgelesenen
+Paketversionen einschließlich zusätzlich installierter Pakete fest.
+Dies dokumentiert den aktuellen Bestand, nicht rückwirkend die Versionen
+am Evaluationstag. Die Neuinstallation dieses Paketstands nach Abschnitt 2 wurde
+am 21.12.2026 auf dem Entwicklungsrechner in einem neuen Ordner geprüft.
+Entwickelt und getestet wurde ausschließlich mit CPython 3.10.0. Diese Version wird
+empfohlen, ist aber keine zwingende Voraussetzung. Andere Python- oder
+Bibliotheksversionen wurden nicht getestet.
+
+Für die Entwicklungsiterationen und Evaluation wurde Chrome verwendet. Mikrofon, Lautsprecher und Internetverbindung
+sind für die sprachliche Nutzung erforderlich.
+
+Für Sprach- und Dialogfunktionen wird ein eigener API-Schlüssel benötigt,
+der Zugriff auf die verwendeten Dienste von ScaDS.AI/TUD:AI ermöglicht.
+PyCharm ist optional. Der Programmstart ist auch ohne Entwicklungsumgebung
+möglich.
+
+2. Erstmalige Einrichtung auf einem neuen Rechner
+-------------------------------------------------
+Die Schritte in der angegebenen Reihenfolge ausführen. Alle Befehle einzeln in
+PowerShell eingeben und jeweils mit Enter bestätigen.
+
+Schritt 1: Entpacken
+SAR_KOMPAS.zip mit der rechten Maustaste anklicken, "Alle extrahieren" wählen und
+einen beschreibbaren Ordner mit kurzem Pfad angeben. Nicht direkt aus der ZIP-Datei
+starten. Alle Dateien und der Unterordner assets müssen zusammenbleiben.
+Der Projektordner ist der Ordner, in dem web.py und requirements.txt liegen.
+Liegt dort nur ein weiterer Ordner, zuerst diesen öffnen.
+
+Schritt 2: PowerShell im Projektordner öffnen
+Im Windows-Explorer den Projektordner öffnen, in die Adresszeile powershell
+eingeben und Enter drücken. Ist PowerShell bereits geöffnet, mit cd in den
+Projektordner wechseln (Pfad anpassen):
+    cd "C:\Pfad\zum\Ordner\SAR_KOMPAS"
+
+Kontrolle, beide Ausgaben müssen True lauten:
+    Test-Path web.py
+    Test-Path requirements.txt
+Bei False befindet sich PowerShell im falschen Ordner. Dann nicht fortfahren,
+sondern zuerst in den richtigen Ordner wechseln.
+
+Schritt 3: Python-Umgebung anlegen
+Installierte Python-Versionen anzeigen:
+    py --list
+
+Empfohlen wird CPython 3.10.0 (64 Bit), weil das Programm nur mit dieser Version
+getestet wurde. Eine andere Version schließt die Nutzung nicht aus. Die Pakete aus
+requirements.txt sind für Python 3.10 bis 3.13 (64 Bit) verfügbar; das Programm selbst
+wurde mit 3.11 bis 3.13 nicht getestet. Für Python 3.9 und 3.14 lässt sich der
+festgehaltene Paketstand nicht unverändert installieren.
+
+Eine eigene virtuelle Python-Umgebung im Projektordner erstellen:
+    py -3.10 -m venv .venv
+Bei einer anderen Version die Zahl anpassen, zum Beispiel py -3.12 -m venv .venv.
+
+Falls der Befehl py nicht verfügbar ist, stattdessen verwenden:
+    python --version
+    python -m venv .venv
+
+Ist Python nicht verfügbar, zunächst Python installieren (empfohlen: CPython 3.10.0,
+64 Bit) und PowerShell neu öffnen. Eine vorhandene virtuelle Umgebung eines anderen
+Rechners nicht übernehmen, sondern auf dem Zielrechner neu erstellen.
+
+Version der neu angelegten Umgebung anzeigen:
+    .\.venv\Scripts\python.exe --version
+
+Schritt 4: Pakete installieren
+Die festgehaltenen Pakete installieren:
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+Die Installation benötigt eine Internetverbindung und kann einige Minuten dauern.
+Ein Hinweis auf eine neuere pip-Version (WARNING oder notice) ist kein Fehler.
+Zeilen mit ERROR bedeuten dagegen, dass die Installation nicht vollständig ist.
+
+Kontrolle, die Ausgabe muss "Pakete OK" lauten:
+    .\.venv\Scripts\python.exe -c "import openai, dotenv, numpy, soundfile; print('Pakete OK')"
+
+Eine Aktivierung der Umgebung ist nicht erforderlich, weil der Interpreter
+bei allen Befehlen direkt angegeben wird.
+
+Schritt 5: API-Schlüssel eintragen
+Die Vorlage .env.example zu .env kopieren und im Editor öffnen:
+    Copy-Item .env.example .env
+    notepad .env
+
+Den Platzhalter hinter dem Gleichheitszeichen durch den eigenen API-Schlüssel
+ersetzen, ohne Leerzeichen und Anführungszeichen, dann speichern und schließen:
+    TUD_AI_API_KEY=hier_den_eigenen_Schlüssel_eintragen
+
+Die Datei muss genau .env heißen (nicht .env.txt) und neben web.py liegen.
+Den eigenen Schlüssel nicht weitergeben.
+
+Schritt 6: Zugang zu den KI-Diensten prüfen
+Die Ausgabe muss "API-Zugriff OK" lauten:
+    .\.venv\Scripts\python.exe -c "from pathlib import Path; from llm_client import create_client; create_client(Path('.')).models.list(); print('API-Zugriff OK')"
+Andernfalls nennt die letzte Zeile der Ausgabe die Ursache (siehe Abschnitt 8).
+
+3. Programm starten und beenden
+-------------------------------
+Nach der erstmaligen Einrichtung START.cmd doppelt anklicken.
+Alternativ in PowerShell im Projektordner ausführen:
+    .\.venv\Scripts\python.exe web.py --open-browser
+
+Falls sich der Browser nicht automatisch öffnet, diese Adresse aufrufen:
+    http://127.0.0.1:8765
+
+Das Terminalfenster während der Nutzung geöffnet lassen. Beim Start des
+Sprachchats die Mikrofonfreigabe im Browser bestätigen. Nur eine Bedienansicht
+gleichzeitig verwenden.
+
+Die Schaltfläche "Gespräch beenden" beendet die Sitzung. Zum vollständigen
+Beenden des Servers im Terminalfenster Strg+C drücken.
+Nach einer Änderung der Datei .env den Server beenden und neu starten.
+
+4. Optional: Start in PyCharm
+-----------------------------
+Zuerst Abschnitt 2 vollständig ausführen. Dann genau den Ordner als Projekt
+öffnen, in dem web.py liegt, nicht den übergeordneten Ordner. Bietet PyCharm an,
+eine neue virtuelle Umgebung zu erstellen, dies ablehnen. Als vorhandenen Python-Interpreter
+die Datei .venv\Scripts\python.exe innerhalb dieses Ordners auswählen.
+web.py starten und http://127.0.0.1:8765 im Browser öffnen.
+Die oben angelegte Umgebung kann unmittelbar verwendet werden; eine zweite
+virtuelle Umgebung ist nicht erforderlich.
+
+5. Erste Nutzung und Profilverwaltung
+-------------------------------------
+Unter "Verwaltung" ein Profil mit Anzeigename, Anrede und Sprechtempo anlegen.
+Interessen zeilenweise eingeben. Zur Gesprächsansicht wechseln und "Sprachchat starten" auswählen.
+Den gespeicherten Namen nennen, beispielsweise "Hallo, ich bin Erika".
+Bei mehrdeutigem Namen den vollständigen Profilnamen nennen oder unter
+Verwaltung auswählen. Unter dem Gespräch steht zusätzlich ein Textfeld. Getippte Beiträge durchlaufen
+dieselbe Dialogsteuerung wie gesprochene.
+
+Profile und Merkeinträge werden lokal in profiles.sqlite3 gespeichert und
+bleiben nach Programmende erhalten. Fehlt diese Datei, wird sie beim Start
+angelegt. Das Löschen eines Profils entfernt auch die zugehörigen Angaben und
+Erinnerungen. Die Datenbank nicht während des Betriebs manuell bearbeiten.
+
+6. Aktivitäten und Sprachbefehle
+--------------------------------
+Plaudern:
+    "Plaudern"
+    Anschließend frei sprechen oder Fragen stellen.
+
+Basteln:
+    "Basteln"
+    Die Anleitung beginnt mit den Materialien für einen Weihnachtsstern.
+    "Weiter", "Zurück" und "Wiederholen" steuern die Schritte.
+    Nach dem letzten Schritt führt "Weiter" zur Auswahl.
+    Ohne passenden Bedienbefehl wartet das System; freie Rückfragen werden
+    während der Bastelanleitung nicht durch das LLM beantwortet.
+    Quelle für Anleitung: https://fun4.family/einfache-papiersterne-basteln-last-minute-fensterdeko-zu-weihnachten/
+
+Vorlesen:
+    "Vorlesen" oder "Lies mir etwas vor"
+    Buch mit "der kleine Prinz", "das fliegende Klassenzimmer", "eins" oder "zwei" auswählen.
+    "Ja" oder "Weiter" liest den nächsten Abschnitt.
+    "Wiederholen" gibt denselben Abschnitt erneut aus.
+    "Nein" oder "Vorlesen beenden" führt zur Auswahl.
+    Quelle Textauszug kleiner Prinz: https://kinokultur.ch/app/uploads/2015/10/buchtext_der_kleine_prinz.pdf
+    Quelle Textauszug das fliegende Klassenzimmer: https://shapovalovamg.ucoz.ru/kastner-erich-das_fliegende_klassenzimmer-de.pdf
+
+Aktivität wechseln:
+    "Zurück zur Auswahl", "Zurück zum Menü" oder "Aktivität beenden"
+
+Gespräch beenden und Profil trennen:
+    "Ich möchte nicht mehr sprechen", "Tschüss" oder "Stopp"
+    Alternativ die Schaltfläche "Gespräch beenden" verwenden.
+    Für eine neue Person den Sprachchat erneut starten.
+
+Weitere Befehle:
+    "Sprich langsamer", "Sprich schneller", "Duze mich", "Sieze mich", "Hilfe"
+Eine Übersicht der Befehle ist in dem Dokument: Bedienungsanleitung: KOMPAS dargestellt.
+
+7. Interessen und Erinnerungen
+-------------------------------
+Interessen:
+    "Meine Interessen", "Interesse hinzufügen", "Interesse entfernen"
+    Änderungen nach Rückfrage mit "Ja" bestätigen oder mit "Nein" ablehnen.
+    Persönliche Angaben werden nicht automatisch aus freien Gesprächen gespeichert.
+
+Erinnerungen:
+    "Meine Erinnerungen"
+    "Neue Erinnerung" oder "Erinnere mich an Kaffee kaufen"
+    "Erinnerung Nummer eins ändern"
+    "Erinnerung Nummer zwei löschen"
+    Sprachlich veranlasste Änderungen mit "Ja" bestätigen.
+
+Die Nummer bezeichnet die Position in der aktuellen Liste. Erinnerungen sind
+undatierte Merkeinträge und bleiben bis zum Löschen gespeichert. Es gibt keine
+automatische Benachrichtigung zu einem bestimmten Zeitpunkt.
+
+Die Verwaltungsbefehle sind nicht in jeder Aktivität verfügbar. Beim Basteln
+zunächst "Aktivität beenden" sagen und anschließend den gewünschten Befehl
+verwenden. Profile und Erinnerungen lassen sich auch über die Verwaltung ändern.
+
+8. Bekannte Einschränkungen und Fehlerbehebung
+----------------------------------------------
+Die Anwendung ist ein Forschungsprototyp. Dialekt, leise Sprache, Hintergrund-
+geräusche und Sprechen während der Systemausgabe können die Erkennung erschweren.
+Auch Geräusche ohne sprachlichen Inhalt können irrtümlich verarbeitet werden.
+Die Sprachsynthese kann unnatürliche Betonungen oder andere Auffälligkeiten zeigen.
+Antworten des Sprachmodells können sachliche Fehler enthalten.
+
+Sprachliche Abbruchbefehle werden während der Wiedergabe nicht immer zuverlässig
+erkannt. Bei Bedarf die Schaltfläche "Gespräch beenden" verwenden.
+
+Bei fehlender Mikrofonfreigabe die Website-Berechtigung im Browser und das
+gewählte Eingabegerät prüfen; anschließend den Sprachchat erneut starten.
+Bei einem Fehler zu einer fehlenden Bibliothek die Installation aus Abschnitt 2
+mit dem dort angegebenen Interpreter wiederholen.
+Bei Ausfällen der Sprachdienste Internetverbindung, API-Schlüssel und dessen
+Zugriffsberechtigungen prüfen. Die lokale Oberfläche kann auch ohne funktionierende
+KI-Verbindung starten; dies bestätigt noch nicht die Verfügbarkeit der Sprachdienste.
+Erscheint im Browser "Der Sprach- oder Dialogdienst ist gerade nicht erreichbar",
+muss nicht die Internetverbindung die Ursache sein. Dieselbe Meldung erscheint auch
+bei fehlenden Paketen und bei fehlendem oder ungültigem API-Schlüssel. Zur
+Eingrenzung den Server beenden und die Kontrollbefehle aus Abschnitt 2 ausführen:
+- "No module named ...": Pakete fehlen in der verwendeten Umgebung, Schritt 4 wiederholen.
+- "API-Key fehlt": Die Datei .env fehlt, heißt anders oder ist leer, Schritt 5 prüfen.
+- "UnicodeEncodeError": In .env steht noch der Platzhalter, Schritt 5 ausführen.
+- "AuthenticationError": Der API-Schlüssel ist ungültig oder unvollständig.
+- "APIConnectionError" oder "APITimeoutError": Internetverbindung, VPN und Firewall prüfen.
+Meldet pip "No matching distribution found", gibt es ein Paket nicht für die verwendete
+Python-Version. Dann den Ordner .venv löschen und Schritt 3 mit Python 3.10 wiederholen.
+Meldet pip "Could not open requirements file" oder Python "can't open file", befindet
+sich PowerShell nicht im Projektordner, siehe Abschnitt 2, Schritt 2.
+Ist Port 8765 bereits belegt, eine eventuell noch laufende KOMPAS-Instanz beenden.
+
+Audioaufnahmen, Antworttexte und für LLM-Anfragen bereitgestellte Profildaten
+werden an externe KI-Dienste übertragen.
+
+9. Inhalte ersetzen
+-------------------
+Bastelanleitung (activities.json):
+    Je Projekt title, materials, completion und die Elemente von steps in
+    Reihenfolge bearbeiten. text ist der gesprochene Anleitungstext, image der
+    URL-Pfad des Bildes (z. B. /assets/Weihnachtsstern/schritt 1.png), alt die
+    kurze Bildbeschreibung. Bilder im Unterordner assets ablegen.
+
+Vorlesetexte (readings.json):
+    Pro Buch title, author, cover, aliases und sections bearbeiten. cover ist
+    der URL-Pfad des Coverbildes (z. B. /assets/prinz.png); das Bild im Ordner
+    assets kann unter demselben Namen ersetzt werden. aliases enthält die
+    Wörter, mit denen das Buch ausgewählt wird. Jeder Eintrag in sections wird
+    als eigener Abschnitt vorgelesen.
+
+Nach Änderungen den Server mit Strg+C beenden und neu starten.
+
+10. Automatisierte Tests
+------------------------
+Im Projektordner ausführen:
+    .\.venv\Scripts\python.exe -m unittest discover -s test_files -t .
+Die Tests verwenden Testattrappen und rufen keine externen Dienste auf.
+Optional, falls Node.js installiert ist:
+    node test_files\test_ui.cjs

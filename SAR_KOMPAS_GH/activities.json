@@ -1,0 +1,49 @@
+{
+  "Weihnachtsstern": {
+    "title": "Weihnachtsstern",
+    "materials": "Zwei farbige quadratische Blätter, eine Schere, Kleber, eine Nadel und ein Faden zum Aufhängen. Zum Verzieren sind Glitzer und Stifte möglich.",
+    "completion": "Herzlichen Glückwunsch zum fertigen Weihnachtsstern! Am Fenster kommt er besonders schön zur Geltung. Viel Freude damit und eine besinnliche Weihnachtszeit",
+    "steps": [
+      {
+        "text": "Wir legen die Materialien bereit. Zwei farbige quadratische Blätter, eine Schere, Kleber, eine Nadel und ein Faden zum Aufhängen. Zum Verzieren sind Glitzer und Stifte möglich. Wenn alles bereitliegt, einfach Weiter sagen.",
+        "alt": "Materialien für den Weihnachtsstern",
+        "image": "/assets/Weihnachtsstern/schritt 1.png"
+      },
+      {
+        "text": "Wir nehmen das erste Quadrat, falten es in der Mitte und streichen die Falte glatt. Mit dem zweiten Blatt machen wir dasselbe.",
+        "alt": "Ein Papierquadrat wird in der Mitte gefaltet",
+        "image": "/assets/Weihnachtsstern/schritt 2.png"
+      },
+      {
+        "text": "Wir öffnen beide Blätter wieder. Dann drehen wir jedes Blatt um eine Vierteldrehung und falten es noch einmal in der Mitte. Anschließend öffnen wir die Blätter. Die beiden Faltlinien kreuzen sich.",
+        "alt": "Zweite Mittelfaltung quer zur ersten",
+        "image": "/assets/Weihnachtsstern/schritt 3.png"
+      },
+      {
+        "text": "Wir legen eine Blattkante an die Mittellinie. Die neue Falte drücken wir nur in der Mitte kurz an. Dann öffnen wir das Blatt wieder. Das wiederholen wir beim zweiten Blatt.",
+        "alt": "Kurze Faltmarkierung zwischen Blattkante und Mittellinie",
+        "image": "/assets/Weihnachtsstern/schritt 4.png"
+      },
+      {
+        "text": "Wir markieren die übrigen drei Seiten auf dieselbe Weise. Dann schneiden wir an jeder der vier Seiten von der Kantenmitte bis zur kurzen Markierung ein. Das machen wir bei beiden Blättern.",
+        "alt": "Vier Einschnitte reichen jeweils bis zur Markierung",
+        "image": "/assets/Weihnachtsstern/schritt 5.png"
+      },
+      {
+        "text": "An jeder Ecke falten wir die beiden Seiten vom Eckpunkt bis zum Ende des jeweiligen Einschnitts nach innen. Wir legen die gefalteten Seiten etwas übereinander und kleben die obere fest. So formen wir vier Spitzen pro Blatt und erhalten zwei Sternhälften.",
+        "alt": "Gefaltete und verklebte Spitzen einer Sternhälfte",
+        "image": "/assets/Weihnachtsstern/schritt 6.png"
+      },
+      {
+        "text": "Wir geben etwas Kleber in die Mitte einer Sternhälfte. Die zweite Hälfte wenden wir und setzen sie um 45 Grad gedreht darauf. Ihre Spitzen liegen zwischen denen der ersten Hälfte. In der Mitte drücken wir beide Hälften fest zusammen.",
+        "alt": "Zwei gegeneinander versetzte Sternhälften",
+        "image": "/assets/Weihnachtsstern/schritt 7.png"
+      },
+      {
+        "text": "Mit einer Nadel stechen wir ein kleines Loch in eine Spitze. Wir ziehen einen Faden durch und verknoten die Enden zu einer Schlaufe. Zum Abschließen einfach Weiter sagen.",
+        "alt": "Faden zum Aufhängen an einer Sternspitze",
+        "image": "/assets/Weihnachtsstern/schritt 8.png"
+      }
+    ]
+  }
+}

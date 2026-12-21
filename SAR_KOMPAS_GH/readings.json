@@ -1,0 +1,43 @@
+{
+  "passages": [
+    {
+      "title": "Der kleine Prinz",
+      "author": "Antoine de Saint-Exupéry",
+      "cover": "/assets/prinz.png",
+      "aliases": [
+        "eins",
+        "1",
+        "prinz",
+        "kleiner prinz",
+        "der kleine prinz"
+      ],
+      "sections": [
+        "Als ich sechs Jahre alt war, sah ich einmal in einem Buch über den Urwald, das «Erlebte Geschichten» hieß, ein prächtiges Bild. Es stellte eine Riesenschlange dar, wie sie ein Wildtier verschlang. Hier ist eine Kopie der Zeichnung: In diesem Buch hiess es: «Die Boas verschlingen ihre Beute als Ganzes, ohne sie zu zerbeissen. Daraufhin können sie sich nicht mehr rühren und schlafen sechs Monate, um zu verdauen.»",
+        "Ich habe damals viel über die Abenteuer des Dschungels nachgedacht und ich vollendete mit einem Farbstift meine erste Zeichnung. Meine Zeichnung Nr. 1. Sah so aus: Ich legte mein Meisterwerk den großen Leuten vor und fragte sie, ob ihnen die Zeichnung nicht Angst mache. Sie sagten: «Warum sollen wir vor einem Hut Angst haben?» Meine Zeichnung stellte aber keinen Hut dar. Es war eine Riesenschlange, die einen Elefanten verdaut.",
+        "Ich zeichnete also das Innere der Boa, damit es die großen Leute genau erkannten, denn sie brauchen immer Erklärungen. Meine Zeichnung Nr. 2 sah so aus: Die großen Leute rieten mir dann, das Zeichnen von offenen oder geschlossenen Boas bleiben zu lassen und mich mehr mit Geographie, Geschichte, Mathematik und Grammatik zu beschäftigen. So kam es, dass ich im Alter von sechs eine wunderbare Karriere als Maler aufgab. Ich hatte durch das Scheitern meiner Zeichnungen Nr. 1 und Nr. 2 meinen ganzen Mut verloren.",
+        "Die großen Leute verstehen nie etwas von selbst. Und für die Kinder ist es viel zu mühevoll, ihnen die Dinge immer und immer wieder von neuem zu erklären. Ich musste mir also einen anderen Beruf wählen, und ich lernte Flugzeuge zu fliegen. Ich flog durch die ganze Welt. Die Geographie, das ist richtig, hat mir gute Dienste dabei geleistet. Auf den ersten Blick kann ich nun China von Arizona unterscheiden. Das ist besonders hilfreich, wenn man sich in der Nacht verirrt hat.",
+        "In meinem Leben lernte ich viele bedeutende Menschen kennen. Ich lebte mit ihnen zusammen und beobachtete sie ganz genau. Doch an meiner Meinung über sie änderte sich nichts. Wenn ich jemanden traf, der mir ein wenig schlauer vorkam, zeigte ich meine Zeichnung Nr. 1, die ich gut aufgehoben hatte. Ich wollte wissen, ob er sie verstand. Aber alle antworteten sie nur: «Dies ist ein Hut.» Dann wusste ich, dass ich mit diesen Leuten nicht über Boas oder den Dschungel reden konnte. Also stellte ich mich auf sie ein. Mit ihnen sprach ich über Kartenspiele, Golf, Politik und Krawatten. Die großen Leute waren dann immer froh, einen vernünftigen Mann kennengelernt zu haben."
+      ]
+    },
+    {
+      "title": "Das fliegende Klassenzimmer",
+      "author": "Erich Kästner",
+      "cover": "/assets/klassenzimmer.png",
+      "aliases": [
+        "zwei",
+        "2",
+        "klassenzimmer",
+        "das fliegende klassenzimmer",
+        "fliegendes klassenzimmer"
+      ],
+      "sections": [
+        "Diesmal wird es eine regelrechte Weihnachtsgeschichte. Eigentlich wollte ich sie schon vor zwei Jahren schreiben; und dann, ganz bestimmt, im vorigen Jahr. Aber wie das so ist, es kam immer etwas dazwischen. Bis meine Mutter neulich sagte: »Wenn du sie heuer nicht schreibst, kriegst du nichts zu Weihnachten!« Damit war alles entschieden.",
+        "Ich packte schleunigst meinen Koffer, legte den Tennisschläger, den Badeanzug, den grünen Bleistift und furchtbar viel Schreibpapier hinein und fragte, als wir schwitzend und abgehetzt in der Bahnhofshalle standen: »Und wohin nun?« Denn es ist begreiflicherweise sehr schwierig, mitten im heißesten Hochsommer eine Weihnachtsgeschichte zu verfassen.",
+        "Man kann sich doch nicht gut auf den Hosenboden setzen und schreiben: »Es war schneidend kalt, der Schnee fiel in Strömen, und Herrn Doktor Eisenmeier erfroren, als er aus dem Fenster sah, beide Ohrläppchen« - ich meine, dergleichen kann man doch beim besten Willen nicht im August hinschreiben, während man wie ein Schmorbraten im Familienbad liegt und auf den Hitzschlag wartet! Oder?",
+        "Frauen sind praktisch. Meine Mutter wusste Rat. Sie trat an den Fahrkartenschalter, nickte dem Beamten freundlich zu und fragte: »Entschuldigen Sie, wo liegt im August Schnee?« »Am Nordpol«, wollte der Mann erst sagen, dann aber erkannte er meine Mutter, unterdrückte seine vorlaute Bemerkung und meinte höflich: »Auf der Zugspitze, Frau Kästner.« Und so musste ich mir auf der Stelle ein Billett nach Oberbayern lösen.",
+        "Meine Mutter sagte noch: »Komme mir ja nicht ohne die Weihnachtsgeschichte nach Hause! Wenn's zu heiß wird, guckst du dir ganz einfach den schönen kalten Schnee auf der Zugspitze an! Verstanden?« Da fuhr der Zug los. »Vergiss nicht, die Wäsche heimzuschicken«, rief meine Mutter hinterher. Ich brüllte, um sie ein bisschen zu ärgern: »Und gieß die Blumen!« Dann winkten wir mit den Taschentüchern, bis wir einander entschwanden.",
+        "Und nun wohne ich seit vierzehn Tagen am Fuße der Zugspitze, an einem großen dunkelgrünen See, und wenn ich nicht gerade schwimme oder turne oder Tennis spiele oder mich von Kaolinchen rudern lasse, sitz ich mitten in einer umfangreichen Wiese auf einer kleinen Holzbank, und vor mir steht ein Tisch, der in einem fort wackelt, und auf dem schreib ich nun also meine Weihnachtsgeschichte."
+      ]
+    }
+  ]
+}
